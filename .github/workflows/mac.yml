@@ -1,0 +1,22 @@
+name: Build Kavalok for Apple Silicon
+on:
+  push:
+    branches: [ci/night-six-macos]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: arm64
+      - run: bash Source/build-macos.sh
+      - run: ditto -c -k --sequesterRsrc --keepParent dist/Кавалок.app Kavalok-macOS-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kavalok-macOS-arm64
+          path: Kavalok-macOS-arm64.zip
